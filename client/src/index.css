@@ -11,6 +11,10 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+  body {
+    overflow-x: hidden;
   }
 }
 
@@ -34,6 +38,14 @@
 .rich-text {
   font-size: 15px;
   color: #7a7b7d;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.rich-text img,
+.rich-text table,
+.rich-text pre {
+  max-width: 100%;
 }
 
 .rich-text p {
@@ -69,7 +81,7 @@
 }
 
 .rich-text h5 {
-  font-size: 14x;
+  font-size: 14px;
   font-weight: 400;
   color: #555555;
   margin: auto;

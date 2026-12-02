@@ -63,9 +63,9 @@ const JobListing = () => {
   }, [jobs, selectedCategories, selectedLocations, searchFilter]);
 
   return (
-    <div className="container 2xl:px-20 mx-auto flex flex-col lg:flex-row gap-8 py-8">
+    <div className="container px-4 sm:px-6 lg:px-10 2xl:px-20 mx-auto flex flex-col lg:flex-row gap-8 py-8">
       {/*sidebar */}
-      <div className="w-full lg:w-1/4 bg-white px-4">
+      <div className="w-full lg:w-1/4 bg-white">
         {/* search filter from Hero Component */}
         {isSearched &&
           (searchFilter.title !== "" || searchFilter.location !== "") && (
@@ -131,7 +131,7 @@ const JobListing = () => {
         </div>
         {/* Location Filter */}
         <div className={showFilter ? "" : "max-lg:hidden"}>
-          <h4 className="font-bold text-lg py-4 pt-14 text-gray-800 tracking-tight">
+          <h4 className="font-bold text-lg py-4 pt-8 lg:pt-14 text-gray-800 tracking-tight">
             Search by Locations
           </h4>
           <ul className="space-y-2 text-gray-600">
@@ -153,11 +153,11 @@ const JobListing = () => {
         </div>
       </div>
       {/* Job listings  */}
-      <section className="w-full lg:w-3/4 text-gray-800 max-lg:px-4">
-        <h3 className="font-extrabold text-4xl py-2 bg-gradient-to-r from-gray-900 to-gray-500 bg-clip-text text-transparent tracking-tight" id="job-list">
+      <section className="w-full lg:w-3/4 text-gray-800">
+        <h3 className="font-extrabold text-2xl sm:text-4xl py-2 bg-gradient-to-r from-gray-900 to-gray-500 bg-clip-text text-transparent tracking-tight" id="job-list">
           Latest Jobs
         </h3>
-        <p className="mb-8 text-gray-500 font-medium">Get your desired job from top companies</p>
+        <p className="mb-6 sm:mb-8 text-sm sm:text-base text-gray-500 font-medium">Get your desired job from top companies</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
           {filteredJobs
             .slice((currentPage - 1) * 6, currentPage * 6)
@@ -167,10 +167,10 @@ const JobListing = () => {
         </div>
         {/* Pagination */}
         {filteredJobs.length > 0 && (
-          <div className="flex items-center justify-center space-x-2 mt-10">
+          <div className="flex flex-wrap items-center justify-center gap-2 mt-10">
             <a href="#job-list">
               <img
-                onClick={() => setCurrentPage(Math.max(currentPage - 1), 1)}
+                onClick={() => setCurrentPage(Math.max(currentPage - 1, 1))}
                 src={assets.left_arrow_icon}
                 alt=""
               />
@@ -180,7 +180,7 @@ const JobListing = () => {
                 <a key={index} href="#job-list">
                   <button
                     onClick={() => setCurrentPage(index + 1)}
-                    className={`w-10 h-10 flex items-center justify-center rounded-xl font-medium transition-all duration-300 ${
+                    className={`w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl font-medium transition-all duration-300 ${
                       currentPage === index + 1
                         ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/30 -translate-y-0.5"
                         : "text-gray-500 border border-gray-300 hover:bg-gray-50 hover:text-gray-900"

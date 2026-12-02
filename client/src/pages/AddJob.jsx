@@ -54,7 +54,7 @@ const AddJob = () => {
   }, []);
 
   return (
-    <form onSubmit={onSubmitHandler} className="container p-4 flex flex-col w-full items-start gap-3">
+    <form onSubmit={onSubmitHandler} className="w-full p-4 sm:p-6 flex flex-col items-start gap-3">
       <div className="w-full">
         <p className="mb-2">Job Title</p>
         <input
@@ -63,7 +63,7 @@ const AddJob = () => {
           onChange={(e) => setTitle(e.target.value)}
           value={title}
           required
-          className="w-full max-w-lg px-3 py-2 border-2 border-gray-300 rounded"
+          className="w-full max-w-lg px-3 py-2 border-2 border-gray-300 rounded text-base sm:text-sm"
         />
       </div>
       <div className="w-full max-w-lg">
@@ -71,11 +71,11 @@ const AddJob = () => {
         <div ref={editorRef}></div>
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-2 w-full sm:gap-8">
-        <div>
+      <div className="flex flex-col md:flex-row flex-wrap gap-3 w-full max-w-lg md:max-w-none md:gap-8">
+        <div className="w-full md:w-auto">
           <p className="mb-2">Job Category</p>
           <select
-            className="w-full px-3 py-2 border-2 border-gray-300 rounded "
+            className="w-full px-3 py-2 border-2 border-gray-300 rounded text-base sm:text-sm"
             onChange={(e) => setCategory(e.target.value)}
           >
             {JobCategories.map((category, index) => (
@@ -86,10 +86,10 @@ const AddJob = () => {
           </select>
         </div>
 
-        <div>
+        <div className="w-full md:w-auto">
           <p className="mb-2">Job Location </p>
           <select
-            className="w-full px-3 py-2 border-2 border-gray-300 rounded "
+            className="w-full px-3 py-2 border-2 border-gray-300 rounded text-base sm:text-sm"
             onChange={(e) => setLocation(e.target.value)}
           >
             {JobLocations.map((location, index) => (
@@ -100,10 +100,10 @@ const AddJob = () => {
           </select>
         </div>
 
-        <div>
+        <div className="w-full md:w-auto">
           <p className="mb-2">Job Level</p>
           <select
-            className="w-full px-3 py-2 border-2 border-gray-300 rounded "
+            className="w-full px-3 py-2 border-2 border-gray-300 rounded text-base sm:text-sm"
             onChange={(e) => setLevel(e.target.value)}
           >
             <option value="Beginner level"> Beginner level</option>
@@ -112,11 +112,11 @@ const AddJob = () => {
           </select>
         </div>
       </div>
-      <div>
+      <div className="w-full sm:w-auto">
         <p className="mb-2">Job Salary</p>
         <input
           min={0}
-          className="w-full px-3 py-2 border-2 border-gray-300 rounded sm:w-[120px]"
+          className="w-full px-3 py-2 border-2 border-gray-300 rounded sm:w-[120px] text-base sm:text-sm"
           onChange={(e) => setSalary(e.target.value)}
           type="Number"
           placeholder="2500"

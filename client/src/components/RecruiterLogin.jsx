@@ -36,15 +36,15 @@ const RecruiterLogin = () => {
   }, []);
 
   return (
-    <div className="absolute top-0 left-0 right-0 bottom-0 z-50 backdrop-blur-sm bg-black/30 flex justify-center items-center">
+    <div className="fixed inset-0 z-50 backdrop-blur-sm bg-black/30 flex justify-center items-center px-4 overflow-y-auto">
       <form
         onSubmit={onSubmitHandler}
-        className="relative bg-white p-10 rounded-xl text-slate-500"
+        className="relative bg-white p-6 sm:p-10 rounded-xl text-slate-500 w-full max-w-md"
       >
         <h1 className="text-center text-2xl text-neutral-700 font-medium">
           Recruiter {state}
         </h1>
-        <p className="text-sm">Welcome back! Please sign in to continue</p>
+        <p className="text-sm text-center mt-1">Welcome back! Please sign in to continue</p>
         {state === "Sign Up" && isTextDataSubmited ? (
           <>
             <div className="flex items-center gap-4 my-10">
@@ -70,10 +70,10 @@ const RecruiterLogin = () => {
         ) : (
           <>
             {state !== "Login" && (
-              <div className="border px-4 py-2 flex item-center gap-2 rounded-full mt-5">
-                <img src={assets.person_icon} alt="" />
+              <div className="border px-4 py-2 flex items-center gap-2 rounded-full mt-5">
+                <img src={assets.person_icon} alt="" className="shrink-0" />
                 <input
-                  className="outline-none text-sm"
+                  className="outline-none text-base sm:text-sm w-full min-w-0"
                   onChange={(e) => setName(e.target.value)}
                   value={name}
                   type="text"
@@ -83,10 +83,10 @@ const RecruiterLogin = () => {
               </div>
             )}
 
-            <div className="border px-4 py-2 flex item-center gap-2 rounded-full mt-5">
-              <img src={assets.email_icon} alt="" />
+            <div className="border px-4 py-2 flex items-center gap-2 rounded-full mt-5">
+              <img src={assets.email_icon} alt="" className="shrink-0" />
               <input
-                className="outline-none text-sm"
+                className="outline-none text-base sm:text-sm w-full min-w-0"
                 onChange={(e) => setEmail(e.target.value)}
                 value={email}
                 type="email"
@@ -96,10 +96,10 @@ const RecruiterLogin = () => {
               />
             </div>
 
-            <div className="border px-4 py-2 flex item-center gap-2 rounded-full mt-5">
-              <img src={assets.lock_icon} alt="" />
+            <div className="border px-4 py-2 flex items-center gap-2 rounded-full mt-5">
+              <img src={assets.lock_icon} alt="" className="shrink-0" />
               <input
-                className="outline-none text-sm"
+                className="outline-none text-base sm:text-sm w-full min-w-0"
                 onChange={(e) => setPassword(e.target.value)}
                 value={password}
                 type="password"
@@ -148,7 +148,7 @@ const RecruiterLogin = () => {
         )}
         <img
           onClick={(e) => setShowRecruiterLogin(false)}
-          className="absolute top-5 right-5 cursor-point"
+          className="absolute top-5 right-5 cursor-pointer"
           src={assets.cross_icon}
           alt=""
         />

@@ -15,7 +15,7 @@ const App = () => {
   const { showRecruiterLogin } = useContext(AppContext);
 
   return (
-    <div>
+    <div className="overflow-x-clip">
       {showRecruiterLogin && <RecruiterLogin />}
       <Routes>
         <Route path="/" element={<Home />} />

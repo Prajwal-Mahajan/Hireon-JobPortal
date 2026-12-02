@@ -14,33 +14,33 @@ const Navbar = () => {
 
   return (
     <div className="shadow py-4">
-      <div className="container px-4 2xl:px-20 mx-auto flex justify-between items-center">
+      <div className="container px-4 sm:px-6 lg:px-10 2xl:px-20 mx-auto flex justify-between items-center gap-2">
         <img
           onClick={() => navigate("/")}
-          className="cursor-pointer"
+          className="cursor-pointer w-28 sm:w-auto shrink-0"
           src={assets.logo}
           alt="HireON"
         />
         {user ? (
-          <div className="flex items-center gap-3">
-            <Link to={"/applications"}>Applied Jobs</Link>
-            <p> | </p>
-            <p className="max-sm:hidden">
+          <div className="flex items-center gap-2 sm:gap-3 text-xs sm:text-base min-w-0">
+            <Link to={"/applications"} className="whitespace-nowrap">Applied Jobs</Link>
+            <p className="max-sm:hidden"> | </p>
+            <p className="max-sm:hidden truncate max-w-[140px] md:max-w-xs">
               Hi, {user.firstName + " " + user.lastName}
             </p>
             <UserButton />
           </div>
         ) : (
-          <div className="flex gap-4 max-sm:text-xs">
+          <div className="flex items-center gap-3 sm:gap-4 max-sm:text-xs">
             <button
               onClick={(e) => setShowRecruiterLogin(true)}
-              className="text-gray-600"
+              className="text-gray-600 whitespace-nowrap"
             >
               Recruiter Login
             </button>
             <button
               onClick={(e) => openSignIn()}
-              className="bg-blue-600 text-white px-6 sm:px-9 py-2 rounded-full"
+              className="bg-blue-600 text-white px-4 sm:px-9 py-2 rounded-full whitespace-nowrap"
             >
               Login
             </button>
